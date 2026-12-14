@@ -46,7 +46,7 @@ export const work: Job[] = [
   },
   {
     company: "Celebal Technologies",
-    role: "Full-Stack Development Intern",
+    role: "Full-Stack Developer",
     start: "2021",
     end: "2021",
     url: "https://celebaltech.com/",
