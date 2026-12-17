@@ -42,6 +42,24 @@ export const projects: Project[] = [
     },
   },
   {
+    slug: "ledgr",
+    name: "Ledgr",
+    summary:
+      "An Android expense tracker that runs a classifier trained from scratch on 14.7K real Indian bank SMS, entirely on the phone. No server, no bank login.",
+    stack: ["TypeScript", "React", "Kotlin", "Machine Learning", "NitroUI", "Gmail API"],
+    // Private repo: the shipped weights were trained on a personal inbox
+    links: {},
+    featured: true,
+    caseStudy: {
+      problem:
+        "Expense apps either want your bank login or guess from SMS and get it wrong: they count OTPs that quote an amount, double-count the same payment, and treat card-bill payments as spend. The goal was numbers you can check against what the bank itself says, without my data leaving the phone.",
+      built:
+        "A text classifier trained from scratch: softmax logistic regression over word unigrams and bigrams, trained by gradient descent with L2 regularisation and written in TypeScript with no ML library. It sorts every SMS into debit, credit, OTP, promo, loan, reminder or other. Amounts, account masks and links become placeholder tokens, so it learns the shape of a message rather than memorising values, and training and inference share one feature function.\n\nThe data is 14.7K real bank, card and UPI messages, labelled by weak supervision: ordered regex rules, refined by reading every message where the model and the rules disagreed. Copies of the same template were capped at three (9,090 training rows), and the loss is class-balanced because debits outnumber credits eight to one.\n\nAround it is an Android app built with React rendered to native views, with a Kotlin module over JSI. It reconciles SMS, bank alert emails and statement PDFs, and marks each card and account as proven, off by an amount, or unchecked against the bank's own figures. The same weights are ported to Kotlin, so new messages are classified even while the app is closed.",
+      challenges:
+        "Measuring it honestly. The model agrees with its rule labels 99.4% of the time, but that only shows it learned the rules, so it is not reported as accuracy. The real numbers come from 5-fold cross-validation on hand-written examples: Naive Bayes reached 68.7%, and logistic regression 82–84%, enforced in CI along with a held-out set of tricky messages such as an OTP that quotes an amount, a refund and a failed UPI payment.\n\nPrivacy was the other one. The weights ship inside the app and were learned from a personal inbox, so a training-time filter drops any feature unless every word in it is a dictionary word used by at least three senders. That keeps payee names out of the model.",
+    },
+  },
+  {
     slug: "coupon-press",
     name: "Coupon Press",
     summary: "Print-ready, numbered coupon books generated as a PDF, entirely in your browser.",
